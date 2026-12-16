@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firefox-Pc - Catálogo Web y Pedidos Online</title>
+
+    <!-- Bootstrap 5 (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --fp-tinta: #142b1d;
+            --fp-brasa: #198754;
+            --fp-brasa-oscura: #146c43;
+            --fp-violeta: #206a43;
+            --fp-papel: #eef7f1;
+            --fp-gris: #4f6658;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            color: var(--fp-tinta);
+            background-color: var(--fp-papel);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Encabezado */
+        .encabezado-sitio {
+            background-color: var(--fp-tinta);
+            color: #fff;
+            border-bottom: 4px solid var(--fp-brasa);
+        }
+        .encabezado-sitio h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+        .encabezado-sitio p { color: #c7dfd0; margin-bottom: 0; }
+
+        /* Navegación */
+        .menu-principal { background-color: var(--fp-violeta); }
+        .menu-principal .nav-link { color: #fff; font-weight: 600; }
+        .menu-principal .nav-link:hover,
+        .menu-principal .nav-link:focus { color: #b7ebc9; }
+
+        /* Secciones */
+        .seccion { padding: 4rem 0; }
+        .seccion-titulo {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-left: .75rem;
+            border-left: 5px solid var(--fp-brasa);
+        }
+
+        /* Inicio */
+        .inicio { background-color: #fff; }
+        .inicio .imagen-inicio {
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(20, 43, 29, .25);
+        }
+        .btn-brasa {
+            background-color: var(--fp-brasa);
+            border-color: var(--fp-brasa);
+            color: #fff;
+            font-weight: 600;
+        }
+        .btn-brasa:hover, .btn-brasa:focus {
+            background-color: var(--fp-brasa-oscura);
+            border-color: var(--fp-brasa-oscura);
+            color: #fff;
+        }
+        .btn-violeta-borde {
+            border: 2px solid var(--fp-violeta);
+            color: var(--fp-violeta);
+            font-weight: 600;
+        }
+        .btn-violeta-borde:hover { background-color: var(--fp-violeta); color: #fff; }
+
+        /* Quiénes somos */
+        .galeria-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 6px 16px rgba(20, 43, 29, .18);
+        }
+
+        /* Tarjetas de servicios */
+        .tarjeta-servicio {
+            border: 1px solid #cce3d4;
+            border-top: 4px solid var(--fp-violeta);
+            border-radius: 8px;
+            transition: box-shadow .2s ease;
+        }
+        .tarjeta-servicio:hover { box-shadow: 0 8px 20px rgba(25, 135, 84, .2); }
+        .tarjeta-servicio .card-title { font-size: 1.1rem; }
+
+        /* Video responsivo */
+        .video-contenedor { border-radius: 8px; overflow: hidden; box-shadow: 0 6px 16px rgba(20, 43, 29, .2); }
+
+        /* Información complementaria */
+        .aside-info { background-color: #e4f4ea; border-left: 5px solid var(--fp-brasa); }
+
+        /* Contacto */
+        .formulario-contacto {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(20, 43, 29, .12);
+        }
+        .form-control:focus {
+            border-color: var(--fp-violeta);
+            box-shadow: 0 0 0 .2rem rgba(25, 135, 84, .2);
+        }
+
+        /* Pie de página */
+        footer { background-color: var(--fp-tinta); color: #c7dfd0; }
+
+        /* Media query: pantallas pequeñas */
+        @media (max-width: 767.98px) {
+            .encabezado-sitio h1 { font-size: 1.25rem; }
+            .seccion { padding: 2.5rem 0; }
+            .seccion-titulo { font-size: 1.4rem; }
+            .galeria-img { height: 200px; }
+            .botones-inicio .btn { width: 100%; margin-bottom: .5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="encabezado-sitio py-3">
+        <div class="container d-flex flex-column flex-md-row align-items-center gap-3 text-center text-md-start">
+            <img src="logo.png" onerror="this.onerror=null; this.src='logo.jpg';" alt="Logo Firefox-Pc" style="height: 68px; width: auto;" class="bg-white p-1 rounded">
+            <div>
+                <h1>Firefox-Pc - Catálogo Web de Computadoras, Impresoras y Suministros</h1>
+                <p>Plataforma de pedidos online para equipos informáticos, suministros y servicios técnicos.</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-md navbar-dark menu-principal sticky-top" aria-label="Menú principal">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">Firefox-Pc</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuNavegacion" aria-controls="menuNavegacion"
+                    aria-expanded="false" aria-label="Mostrar u ocultar el menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuNavegacion">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios-productos">Servicios o Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- INICIO -->
+        <section id="inicio" class="seccion inicio">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-6">
+                        <h2 class="seccion-titulo">Inicio</h2>
+                        <p class="fs-5">
+                            <strong>Especialistas en Tecnología y Equipamiento.</strong>
+                            Bienvenido a <strong>Firefox Pc</strong>. Encuentra computadoras, monitores,
+                            impresoras y una amplia variedad de partes y repuestos para tus equipos. Explora
+                            nuestro catálogo actualizado, consulta disponibilidad al instante y realiza tus
+                            pedidos en línea de forma rápida y segura.
+                        </p>
+                        <div class="botones-inicio mt-4">
+                            <a href="#servicios-productos" class="btn btn-brasa btn-lg me-md-2">Ver catálogo</a>
+                            <a href="#contacto" class="btn btn-violeta-borde btn-lg">Hacer un pedido</a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <img src="laptop.jpeg" class="img-fluid imagen-inicio"
+                             alt="Laptop, impresora Epson y componentes disponibles en Firefox Pc">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIÉNES SOMOS -->
+        <section id="quienes-somos" class="seccion">
+            <div class="container">
+                <h2 class="seccion-titulo">Quiénes Somos</h2>
+                <article>
+                    <h3 class="h4 mb-3">Nuestro Emprendimiento y Sistema Web</h3>
+                    <div class="row align-items-center g-4">
+                        <div class="col-12 col-lg-7">
+                            <p>
+                                Firefox Pc es un negocio especializado en la venta de computadoras, impresoras, suministros de
+                                cómputo, soporte técnico preventivo y correctivo. Este proyecto web nace como la evolución digital de nuestra atención en tienda física,
+                                donde ya contamos con un sistema interno de inventario y facturación para controlar existencias y
+                                agilizar ventas. Con este sitio web y catálogo online buscamos ofrecer a hogares,
+                                estudiantes, oficinas y pequeños negocios un espacio confiable para revisar equipos disponibles,
+                                solicitar cotizaciones, realizar pedidos en línea y coordinar mantenimiento de manera rápida,
+                                transparente y personalizada según cada necesidad tecnológica. Nuestra misión es acercar la
+                                tecnología a cada cliente con asesoría honesta, productos de calidad y un servicio postventa
+                                que genere confianza en Riobamba y toda la provincia de Chimborazo.
+                            </p>
+                        </div>
+                        <div class="col-12 col-lg-5">
+                            <figure class="m-0">
+                                <img src="https://cdn.mos.cms.futurecdn.net/U5Fdom8yDwVcEivFjiqajF-1200-80.jpg"
+                                     class="img-fluid galeria-img"
+                                     alt="Hardware y equipamiento informático en Firefox Pc">
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SERVICIOS O PRODUCTOS -->
+        <section id="servicios-productos" class="seccion inicio">
+            <div class="container">
+                <h2 class="seccion-titulo">Servicios o Productos</h2>
+                <article>
+                    <h3 class="h4 mb-4">Catálogo Disponible para Venta y Pedidos Online</h3>
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="card tarjeta-servicio h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Computadoras y Laptops</h4>
+                                    <p class="card-text">Venta de equipos de escritorio, portátiles y accesorios para estudio, hogar y oficina.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 pb-3">
+                                    <a href="#contacto" class="btn btn-brasa btn-sm">Cotizar</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="card tarjeta-servicio h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Impresoras Multifuncionales</h4>
+                                    <p class="card-text">Equipos de inyección de tinta y láser para uso doméstico y empresarial.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 pb-3">
+                                    <a href="#contacto" class="btn btn-brasa btn-sm">Cotizar</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="card tarjeta-servicio h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Suministros Informáticos</h4>
+                                    <p class="card-text">Cartuchos de tinta, tóner, tintas continuas, cables, memorias USB, periféricos, memorias RAM y discos SSD.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 pb-3">
+                                    <a href="#contacto" class="btn btn-brasa btn-sm">Cotizar</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-6">
+                            <div class="card tarjeta-servicio h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Soporte Técnico Especializado</h4>
+                                    <p class="card-text">Diagnóstico, mantenimiento preventivo, reparación de computadoras e impresoras e instalación de software.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 pb-3">
+                                    <a href="#contacto" class="btn btn-brasa btn-sm">Solicitar servicio</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-6">
+                            <div class="card tarjeta-servicio h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Gestión de Pedidos Online</h4>
+                                    <p class="card-text">Consulta de disponibilidad y reserva de productos conectados con nuestro control de inventario.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 pb-3">
+                                    <a href="#contacto" class="btn btn-brasa btn-sm">Hacer pedido</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="mt-5">
+                    <h3 class="h4 mb-3">Video Informativo del Sector Tecnológico</h3>
+                    <p>
+                        Conoce recomendaciones útiles sobre el cuidado y mantenimiento preventivo de computadoras e
+                        impresoras para prolongar su vida útil:
+                    </p>
+                    <div class="video-contenedor ratio ratio-16x9 mx-auto" style="max-width: 720px;">
+                        <iframe src="https://www.youtube.com/embed/4sTMNxVWZ78?si=3XjWfXJeVV0xlJiZ"
+                                title="Video informativo sobre mantenimiento de computadoras e impresoras"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN COMPLEMENTARIA -->
+        <aside class="seccion pb-0" aria-label="Información complementaria">
+            <div class="container">
+                <h2 class="seccion-titulo">Información Complementaria</h2>
+                <article class="aside-info p-3 p-md-4 rounded">
+                    <h3 class="h4">Horarios de Atención y Promociones</h3>
+                    <p class="mb-2">
+                        <strong>Horario de atención:</strong> Lunes a viernes de 08:30 a 19:00 | Sábados de 09:00 a 19:00.
+                    </p>
+                    <p class="mb-0">
+                        <strong>Promoción del mes:</strong> Diagnóstico técnico gratuito por la compra de suministros
+                        originales o mantenimiento preventivo de computadoras e impresoras.
+                    </p>
+                </article>
+            </div>
+        </aside>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="seccion">
+            <div class="container">
+                <h2 class="seccion-titulo">Contacto</h2>
+                <div class="row g-4">
+                    <div class="col-12 col-lg-5">
+                        <address>
+                            <p><strong>Correo electrónico:</strong> <a href="mailto:ventas@firefoxpc.ejemplo.com">ventas@firefoxpc.ejemplo.com</a></p>
+                            <p><strong>Teléfono / Pedidos:</strong> <a href="tel:+593999999999">+593 99 999 9999</a></p>
+                            <p><strong>Dirección:</strong> Riobamba, Chimborazo, Ecuador</p>
+                        </address>
+                        <div class="d-grid gap-2 d-sm-flex mb-4">
+                            <a href="mailto:ventas@firefoxpc.ejemplo.com" class="btn btn-brasa">Escribir por correo</a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Riobamba+Chimborazo+Ecuador"
+                               target="_blank" rel="noopener noreferrer" class="btn btn-violeta-borde">Ver ubicación</a>
+                        </div>
+                        <p class="mb-2"><strong>Redes sociales de Firefox-Pc:</strong></p>
+                        <ul class="list-unstyled d-flex flex-wrap gap-2">
+                            <li><a class="btn btn-outline-success btn-sm" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook Oficial</a></li>
+                            <li><a class="btn btn-outline-success btn-sm" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram Catálogo</a></li>
+                            <li><a class="btn btn-outline-success btn-sm" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Canal de YouTube</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-lg-7">
+                        <form class="formulario-contacto p-3 p-md-4" action="mailto:ventas@firefoxpc.ejemplo.com"
+                              method="post" enctype="text/plain">
+                            <h3 class="h5 mb-3">Envíanos tu consulta o pedido</h3>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="correo" class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="correo" name="correo" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="asunto" class="form-label">Asunto</label>
+                                    <input type="text" class="form-control" id="asunto" name="asunto" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="mensaje" class="form-label">Mensaje</label>
+                                    <textarea class="form-control" id="mensaje" name="mensaje" rows="4" required></textarea>
+                                </div>
+                                <div class="col-12 text-center text-md-start">
+                                    <button type="submit" class="btn btn-brasa btn-lg">Enviar mensaje</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-1">Estudiante: Sonia Parra Tixi</p>
+            <p class="mb-1">Docente: Mgs. Walter Rodrigo Nuñez Zamora</p>
+            <p class="mb-0">Asignatura: Desarrollo de Aplicaciones Web | Año: 2026</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS (necesario para el menú responsivo) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
